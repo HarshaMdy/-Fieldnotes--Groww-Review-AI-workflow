@@ -1,0 +1,95 @@
+{
+  "name": "Fieldnotes | Approve Groww report",
+  "nodes": [
+    {
+      "id": "a28b6604-5a08-483a-8c78-67d01d6f7051",
+      "name": "Receive private approval",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.2,
+      "position": [0, 0],
+      "webhookId": "d067da48-c4c7-4e9f-be88-8f3a17ac30ee",
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "fieldnotes-approve-groww",
+        "authentication": "headerAuth",
+        "responseMode": "responseNode",
+        "options": {}
+      }
+    },
+    {
+      "id": "7351f196-100e-483a-8e93-4025c2c216bf",
+      "name": "Append approved notes",
+      "type": "n8n-nodes-base.googleDocs",
+      "typeVersion": 2,
+      "position": [280, 0],
+      "onError": "continueErrorOutput",
+      "parameters": {
+        "authentication": "oAuth2",
+        "resource": "document",
+        "operation": "update",
+        "documentURL": "",
+        "actionsUi": { "actionFields": [{
+          "object": "text",
+          "action": "insert",
+          "insertSegment": "body",
+          "locationChoice": "endOfSegmentLocation",
+          "text": "={{ $json.body.notesText }}"
+        }] }
+      }
+    },
+    {
+      "id": "ef2a4867-10f1-4fd5-9ad9-3f338d25b3d2",
+      "name": "Create unsent Gmail draft",
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.1,
+      "position": [560, 0],
+      "onError": "continueErrorOutput",
+      "parameters": {
+        "authentication": "oAuth2",
+        "resource": "draft",
+        "operation": "create",
+        "subject": "={{ $('Receive private approval').first().json.body.emailDraft.subject }}",
+        "emailType": "text",
+        "message": "={{ $('Receive private approval').first().json.body.emailDraft.body }}",
+        "options": {}
+      }
+    },
+    {
+      "id": "5b686f2e-3987-4354-a6d8-e6f60e5583c2",
+      "name": "Confirm both actions",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.5,
+      "position": [840, 0],
+      "parameters": { "respondWith": "json", "responseBody": "{\"status\":\"completed\"}", "options": { "responseCode": 200 } }
+    },
+    {
+      "id": "35d6e210-7055-4f3d-83b7-bccc7fefc666",
+      "name": "Report Notes issue",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.5,
+      "position": [560, 230],
+      "parameters": { "respondWith": "json", "responseBody": "{\"status\":\"notesFailed\"}", "options": { "responseCode": 502 } }
+    },
+    {
+      "id": "d4665fe1-f196-46e7-8f58-e9bb3bd3fe13",
+      "name": "Report draft issue",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.5,
+      "position": [840, 230],
+      "parameters": { "respondWith": "json", "responseBody": "{\"status\":\"draftFailed\"}", "options": { "responseCode": 502 } }
+    }
+  ],
+  "connections": {
+    "Receive private approval": { "main": [[{ "node": "Append approved notes", "type": "main", "index": 0 }]] },
+    "Append approved notes": { "main": [
+      [{ "node": "Create unsent Gmail draft", "type": "main", "index": 0 }],
+      [{ "node": "Report Notes issue", "type": "main", "index": 0 }]
+    ] },
+    "Create unsent Gmail draft": { "main": [
+      [{ "node": "Confirm both actions", "type": "main", "index": 0 }],
+      [{ "node": "Report draft issue", "type": "main", "index": 0 }]
+    ] }
+  },
+  "active": false,
+  "settings": { "executionOrder": "v1" }
+}

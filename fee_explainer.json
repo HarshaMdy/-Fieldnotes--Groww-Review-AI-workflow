@@ -1,0 +1,15 @@
+{
+  "title": "How Groww charges brokerage on stock orders",
+  "scope": "Standard pricing for Indian stock orders",
+  "last_checked": "2026-12-16",
+  "explanation_bullets": [
+    "Brokerage is calculated separately for each completed stock order. If you place a buy order and later place a sell order, each can have its own brokerage charge when it goes through.",
+    "Groww lists its standard stock brokerage as the lower of ₹20 or 0.1% of the order value, subject to minimum charge rules. Special rates can apply, including when using a UPI mandate balance.",
+    "The total may also include taxes and exchange or regulatory fees. Selling shares held in your demat account can also incur a depository charge.",
+    "Before placing the order, check the estimated charges on the order screen. To see what was actually charged, check the contract note emailed after the trading day or download it in Reports."
+  ],
+  "source_links": [
+    { "label": "Groww pricing for stocks", "url": "https://groww.in/pricing" },
+    { "label": "Groww help: Check the charges for an order", "url": "https://groww.in/help/stocks/order/what-amount-was-charged-for-my-order--86" }
+  ]
+}

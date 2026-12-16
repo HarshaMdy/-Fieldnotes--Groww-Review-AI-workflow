@@ -1,0 +1,8 @@
+.runtime/
+node_modules/
+.next/
+.env*
+__pycache__/
+*.pyc
+groww_reviews.csv
+groww_coursework_reviews.csv

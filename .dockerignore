@@ -1,0 +1,7 @@
+node_modules
+.next
+.runtime
+.env*
+.git
+groww_reviews.csv
+groww_coursework*reviews.csv

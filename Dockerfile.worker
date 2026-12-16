@@ -1,0 +1,6 @@
+FROM python:3.14-slim
+WORKDIR /app
+COPY analyze_uploaded_reviews.py serve_analysis_worker.py ./
+ENV PYTHONUNBUFFERED=1 FIELDNOTES_WORKER_BIND=0.0.0.0 PORT=3131
+EXPOSE 3131
+CMD ["python", "serve_analysis_worker.py"]

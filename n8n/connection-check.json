@@ -1,0 +1,38 @@
+{
+  "name": "Fieldnotes | Connection check",
+  "nodes": [
+    {
+      "id": "b44ccd21-2ccd-4681-9548-c735e714e0de",
+      "name": "Receive Fieldnotes test",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.2,
+      "position": [0, 0],
+      "webhookId": "8c602c78-88dd-4434-be93-a69bef239a79",
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "fieldnotes-connection-check",
+        "responseMode": "responseNode",
+        "options": {}
+      }
+    },
+    {
+      "id": "a0636e5a-f811-48f9-9dc3-8e9b499cf0cc",
+      "name": "Confirm connection",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.5,
+      "position": [280, 0],
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ { connected: true, received: $json.body.check ?? null } }}",
+        "options": {}
+      }
+    }
+  ],
+  "connections": {
+    "Receive Fieldnotes test": {
+      "main": [[{ "node": "Confirm connection", "type": "main", "index": 0 }]]
+    }
+  },
+  "active": false,
+  "settings": { "executionOrder": "v1" }
+}

@@ -1,0 +1,87 @@
+{
+  "review_dates": {
+    "first": "2026-10-08",
+    "last": "2026-12-15"
+  },
+  "review_count": 8497,
+  "top_themes": [
+    {
+      "name": "Trading and app performance",
+      "mentions": 405
+    },
+    {
+      "name": "Fees and deductions",
+      "mentions": 214
+    },
+    {
+      "name": "Customer support",
+      "mentions": 153
+    }
+  ],
+  "identified_fee_issue": {
+    "fee": "Brokerage on stock orders",
+    "question": "When I buy and later sell a stock, am I charged brokerage on each order, and how can I tell brokerage apart from the other charges?",
+    "observation": "Reviewers describe difficulty predicting the cost of buying and selling and identifying which part of a deduction is brokerage.",
+    "evidence": [
+      {
+        "review_id": "4c18cfbb-261d-422a-abe5-21ee14590581",
+        "review_date": "2026-12-14",
+        "rating": 4,
+        "source_url": "https://play.google.com/store/apps/details?id=com.nextbillion.groww&hl=en&gl=IN",
+        "observation": "Wants one charge to cover both the buy and sell."
+      },
+      {
+        "review_id": "2c7dcabf-fbb6-4e3e-9213-d64d2ef670a4",
+        "review_date": "2026-11-09",
+        "rating": 3,
+        "source_url": "https://play.google.com/store/apps/details?id=com.nextbillion.groww&hl=en&gl=IN",
+        "observation": "Says the per-order charge and other deductions are unclear when selling."
+      },
+      {
+        "review_id": "beccc5b7-c672-49a5-bdb4-43935798f9f7",
+        "review_date": "2026-10-28",
+        "rating": 5,
+        "source_url": "https://play.google.com/store/apps/details?id=com.nextbillion.groww&hl=en&gl=IN",
+        "observation": "Asks for brokerage and tax charges to be shown more clearly after each transaction."
+      },
+      {
+        "review_id": "a950b24d-0760-4ca4-9899-b36e327a6e57",
+        "review_date": "2026-11-13",
+        "rating": 2,
+        "source_url": "https://play.google.com/store/apps/details?id=com.nextbillion.groww&hl=en&gl=IN",
+        "observation": "Describes surprise at the combined cost of brokerage and government charges."
+      },
+      {
+        "review_id": "ae22b1cf-3e99-4836-bc74-aa7f00884678",
+        "review_date": "2026-11-23",
+        "rating": 2,
+        "source_url": "https://play.google.com/store/apps/details?id=com.nextbillion.groww&hl=en&gl=IN",
+        "observation": "Asks for brokerage and other charges to appear on orders before and after buying or selling."
+      }
+    ],
+    "method": "Examples selected by reading reviews. The evidence count is not an estimate of prevalence, and the reviews do not verify Groww's pricing rules."
+  },
+  "quotes": [
+    {
+      "review_id": "4c18cfbb-261d-422a-abe5-21ee14590581",
+      "review_date": "2026-12-14",
+      "rating": 4,
+      "source_url": "https://play.google.com/store/apps/details?id=com.nextbillion.groww&hl=en&gl=IN",
+      "text": "charge only once for both buy and sell"
+    },
+    {
+      "review_id": "2c7dcabf-fbb6-4e3e-9213-d64d2ef670a4",
+      "review_date": "2026-11-09",
+      "rating": 3,
+      "source_url": "https://play.google.com/store/apps/details?id=com.nextbillion.groww&hl=en&gl=IN",
+      "text": "the per-order charges and other deductions are not clearly displayed"
+    },
+    {
+      "review_id": "beccc5b7-c672-49a5-bdb4-43935798f9f7",
+      "review_date": "2026-10-28",
+      "rating": 5,
+      "source_url": "https://play.google.com/store/apps/details?id=com.nextbillion.groww&hl=en&gl=IN",
+      "text": "should mention brokerage and tax charges after each transaction a little clearly"
+    }
+  ]
+}

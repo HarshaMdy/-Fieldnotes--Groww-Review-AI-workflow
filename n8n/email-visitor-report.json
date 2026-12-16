@@ -1,0 +1,20 @@
+{
+  "name": "Fieldnotes | Email visitor report",
+  "nodes": [
+    { "id": "186da74b-fb7c-4c1f-909b-dcdf15512136", "name": "Receive email request", "type": "n8n-nodes-base.webhook", "typeVersion": 2.2, "position": [0, 0], "webhookId": "7b0d3134-f374-4183-b857-9c26df2c6467", "parameters": {
+      "httpMethod": "POST", "path": "fieldnotes-email-report", "authentication": "headerAuth", "responseMode": "responseNode", "options": {}
+    } },
+    { "id": "26815f01-dc55-4d30-98ce-0c71553d45bd", "name": "Send requested report", "type": "n8n-nodes-base.gmail", "typeVersion": 2.1, "position": [270, 0], "parameters": {
+      "authentication": "oAuth2", "resource": "message", "operation": "send", "sendTo": "={{ $json.body.email }}", "subject": "={{ $json.body.subject }}", "emailType": "html", "message": "={{ $json.body.html }}", "options": { "appendAttribution": false }
+    } },
+    { "id": "b7b34202-4f9b-4c66-ac0f-566cd9fd010f", "name": "Confirm delivery request", "type": "n8n-nodes-base.respondToWebhook", "typeVersion": 1.5, "position": [540, 0], "parameters": {
+      "respondWith": "json", "responseBody": "{\"status\":\"sent\"}", "options": { "responseCode": 200 }
+    } }
+  ],
+  "connections": {
+    "Receive email request": { "main": [[{ "node": "Send requested report", "type": "main", "index": 0 }]] },
+    "Send requested report": { "main": [[{ "node": "Confirm delivery request", "type": "main", "index": 0 }]] }
+  },
+  "active": false,
+  "settings": { "executionOrder": "v1" }
+}

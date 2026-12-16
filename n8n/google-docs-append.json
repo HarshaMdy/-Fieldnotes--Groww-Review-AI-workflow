@@ -1,0 +1,60 @@
+{
+  "name": "Fieldnotes | Google Docs append setup",
+  "nodes": [
+    {
+      "id": "1a782cf9-16c9-4153-9ae6-dcb0f8b9ea20",
+      "name": "Run only after approval",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ],
+      "parameters": {}
+    },
+    {
+      "id": "2427047a-6f69-468e-ba68-8aa63ccdfe54",
+      "name": "Append to weekly notes",
+      "type": "n8n-nodes-base.googleDocs",
+      "typeVersion": 2,
+      "position": [
+        300,
+        0
+      ],
+      "parameters": {
+        "authentication": "oAuth2",
+        "resource": "document",
+        "operation": "update",
+        "documentURL": "",
+        "actionsUi": {
+          "actionFields": [
+            {
+              "insertSegment": "body",
+              "object": "text",
+              "action": "insert",
+              "locationChoice": "endOfSegmentLocation",
+              "text": "\nFieldnotes | Groww weekly notes\nDate: 2026-12-16\n\nTop themes across the review period\n- Trading and app performance: 405 mentions\n- Fees and deductions: 214 mentions\n- Customer support: 153 mentions\n\nGroww weekly product pulse\n\n9–15 December 2026 · 761 written reviews from Google Play India\n\nTop themes\n\n- Trading and app performance (39 mentions). Reviewers described freezes and slow charts while using the app.\n- Fees and deductions (19 mentions). Reviewers questioned the total cost of placing buy and sell orders.\n- Customer support (16 mentions). Reviewers reported difficulty getting help that addressed their issue.\n\nA review can count toward more than one theme. Counts come from matching common topic words and phrases.\n\nWhat users said\n\n“specially morning hanging problem lot.” · 15 Dec, ee2a751b\n\n“charge only once for both buy and sell” · 14 Dec, 4c18cfbb\n\n“Zero real help when an actual issue comes up.” · 11 Dec, b6bdc4dd\n\nKey observation\n\nAcross the review period, customers repeatedly asked how brokerage applies across a buy and a sell, and which other charges make up the total. This points to a gap in what customers can see before an order and what they can reconcile afterward.\n\nThree product actions\n\n1. Show estimated brokerage and other charges separately on the order review screen and use the same labels on the receipt.\n2. Measure chart loading times and app freezes around market open to see where users get stuck.\n3. Add a charge question option in support that lets customers select the relevant order and view its fee breakdown while they wait for help.\n\nFee issue: Brokerage on stock orders\nWhen I buy and later sell a stock, am I charged brokerage on each order, and how can I tell brokerage apart from the other charges?\n\nCustomer explanation\n- Brokerage is calculated separately for each completed stock order. If you place a buy order and later place a sell order, each can have its own brokerage charge when it goes through.\n- Groww lists its standard stock brokerage as the lower of ₹20 or 0.1% of the order value, subject to minimum charge rules. Special rates can apply, including when using a UPI mandate balance.\n- The total may also include taxes and exchange or regulatory fees. Selling shares held in your demat account can also incur a depository charge.\n- Before placing the order, check the estimated charges on the order screen. To see what was actually charged, check the contract note emailed after the trading day or download it in Reports.\n\nLast checked: 2026-12-16\nOfficial sources\nhttps://groww.in/pricing\nhttps://groww.in/help/stocks/order/what-amount-was-charged-for-my-order--86\n"
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "connections": {
+    "Run only after approval": {
+      "main": [
+        [
+          {
+            "node": "Append to weekly notes",
+            "index": 0,
+            "type": "main"
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  }
+}
